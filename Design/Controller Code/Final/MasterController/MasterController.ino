@@ -1,9 +1,5 @@
 /* ============= MAIN PROGRAM FOR THE MASTER CONTROLLER ============= */
 #include <Servo.h>
-/* 
-KEY THINGS TO NOTE: //Put these into a variable
-- ..._DIR = HIGH = CW rotation: conveyor moves forward, blade goes down, claws open, and rolling pin spins the right way
-*/
 
 /* ============= PIN ASSIGNMENTS ============= */ 
 const int LS1 = 2; // Limit Switch 1 (start of the extrusion bar)
@@ -166,7 +162,7 @@ void loop() {
       else if (conveyorLeg == 2 && ACTIVE_RS2) changeState(ST_START_SLICING); // if RS2 is met, move onto ST_START_SLICING state
       else if (conveyorLeg == 3 && ACTIVE_LS2) changeState(ST_OPEN_CLAWS); // if LS2 is pressed, move onto ST_OPEN_CLAWS state
       else if (micros() - timeLastStep >= conveyorStepInterval) { // toggle the stepLevel bool being send to STEP bit to create pulses every conveyorStepInterval microseconds
-        stepOnce();
+        stepOnce(MOT_DR_CONVEYOR_STEP);
       }
       break;
 
@@ -260,8 +256,8 @@ void loop() {
 
     case ST_MOVE_BACK:
       if (ACTIVE_LS1) changeState(ST_IDLE); // if LS1 is met, move onto ST_IDLE state
-      else if (micros() - timeLastStep >= conveyorStepInterval) { // toggle the stepLevel bool being send to STEP bit to create pulses every conveyorStepInterval microseconds
-        stepOnce();
+      else if (micros() - timeLastStep >= conveyorStepInterval) { // toggle the stepLevel bool being sent to STEP bit to create pulses every conveyorStepInterval microseconds
+        stepOnce(MOT_DR_CONVEYOR_STEP);
       }
       break;
   }
@@ -433,8 +429,8 @@ void attemptResend(String cmd) {
 }
 
 /* ============= STEP ONCE FUNCTION ============= */
-void stepOnce() {
+void stepOnce(int motorPin) {
   timeLastStep = timeLastStep + conveyorStepInterval;
   stepLevel = !stepLevel;
-  digitalWrite(MOT_DR_CONVEYOR_STEP, stepLevel);
+  digitalWrite(motorPin, stepLevel);
 }
