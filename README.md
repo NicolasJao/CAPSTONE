@@ -16,4 +16,4 @@ My contribution to the project:
 - Worked with the team on general brainstorming, problem-solving, component sourcing, design decisions, and project direction
 - Developed and edited the final demo video
 
-Video link: https://youtu.be/ZyxNVB45OZc
+Video link: https://youtu.be/xCY7OEGL75Q
